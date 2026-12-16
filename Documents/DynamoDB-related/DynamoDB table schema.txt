@@ -1,0 +1,37 @@
+
+Table name: KtvUpzSongs-Sessions
+Attribute	DynamoDB type
+SessionId	String (PK)	
+SessionName	String	
+Status		String
+CreatedAt	Number	
+ExpiresAt	Number	
+ClosedAt	Number	
+TopSongs	List
+
+
+=================================================================================================
+Table name: KtvUpzSongs-Songs
+
+Attribute	DynamoDB Type
+SessionId	String (PK)	
+SongId	    String (SK)	
+SongTitle	String	
+SingerName	String	
+VoteCount	Number	
+CreatedAt	Number	
+
+
+=================================================================================================
+
+Table name: KtvUpzSongs-Votes
+
+Attribute	DynamoDB Type
+SessionId	String (PK)
+VoteId	    String (SK)	
+SongId	    String
+ParticipantId	String
+CreatedAt	Number
+
+
+=================================================================================================
