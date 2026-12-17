@@ -1,0 +1,164 @@
+## To test KtvUpzSongs.Api lambda function directly via POSTMAN
+## Sample JSON to mock APIGatewayHttpApiV2ProxyRequest request
+
+
+## via postman, set the method to POST and url to: https://lambda.ap-southeast-1.amazonaws.com/2015-03-31/functions/<lambda-function-name>/invocations
+## set Authorization to AWS signature, and obtain AccessKey and SecretKey from IAM at AWS Console
+
+## sessionId, participantId, songId are to be set in POSTMAN Environment
+
+# Health Check - GET /health
+
+{
+  "version": "2.0",
+  "routeKey": "GET /health",
+  "rawPath": "/health",
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/health"
+    }
+  },
+  "isBase64Encoded": false
+}
+
+
+
+# Create Session - POST /sessions
+
+{
+  "version": "2.0",
+  "routeKey": "POST /sessions",
+  "rawPath": "/sessions",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/sessions"
+    }
+  },
+  "body": "{\"sessionName\":\"Friday KTV\"}",
+  "isBase64Encoded": false
+}
+
+
+# Get Session by Id - GET /sessions/{id}
+
+{
+  "version": "2.0",
+  "routeKey": "GET /sessions/{id}",
+  "rawPath": "/sessions/{{sessionId}}",
+  "pathParameters": {
+    "id": "{{sessionId}}"
+  },
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/sessions/{{sessionId}}"
+    }
+  },
+  "isBase64Encoded": false
+}
+
+
+# Join Session by Id - POST /sessions/{id}/join
+
+{
+  "version": "2.0",
+  "routeKey": "POST /sessions/{id}/join",
+  "rawPath": "/sessions/{{sessionId}}/join",
+  "pathParameters": {
+    "id": "{{sessionId}}"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/sessions/{{sessionId}}/join"
+    }
+  },
+  "isBase64Encoded": false
+}
+
+
+# Add songs into session - POST /sessions/{id}/songs
+
+{
+  "version": "2.0",
+  "routeKey": "POST /sessions/{id}/songs",
+  "rawPath": "/sessions/{{sessionId}}/songs",
+  "pathParameters": {
+    "id": "{{sessionId}}"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/sessions/{{sessionId}}/songs"
+    }
+  },
+  "body": "{\"songTitle\":\"晴天\",\"singerName\":\"周杰伦\"}",
+  "isBase64Encoded": false
+}
+
+# Retrieve all songs in the session - GET /sessions/{id}/songs
+
+{
+  "version": "2.0",
+  "routeKey": "GET /sessions/{id}/songs",
+  "rawPath": "/sessions/{{sessionId}}/songs",
+  "pathParameters": {
+    "id": "{{sessionId}}"
+  },
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/sessions/{{sessionId}}/songs"
+    }
+  },
+  "isBase64Encoded": false
+}
+
+# Vote for a song - POST /sessions/{id}/songs/{songId}/vote
+
+{
+  "version": "2.0",
+  "routeKey": "POST /sessions/{id}/songs/{songId}/vote",
+  "rawPath": "/sessions/{{sessionId}}/songs/{{songId}}/vote",
+  "pathParameters": {
+    "id": "{{sessionId}}",
+    "songId": "{{songId}}"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/sessions/{{sessionId}}/songs/{{songId}}/vote"
+    }
+  },
+  "body": "{\"participantId\":\"{{participantId}}\"}",
+  "isBase64Encoded": false
+}
+
+# Retrieve the top 10 results - GET /sessions/{id}/results
+
+{
+  "version": "2.0",
+  "routeKey": "GET /sessions/{id}/results",
+  "rawPath": "/sessions/{{sessionId}}/results",
+  "pathParameters": {
+    "id": "{{sessionId}}"
+  },
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/sessions/{{sessionId}}/results"
+    }
+  },
+  "isBase64Encoded": false
+}
