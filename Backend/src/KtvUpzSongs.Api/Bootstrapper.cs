@@ -10,7 +10,7 @@ internal static class Bootstrapper
 
     private static IServiceProvider Build()
     {
-        var services = new ServiceCollection();
+        ServiceCollection services = new ServiceCollection();
 
         services.AddDynamoDbInfrastructure()
                 .AddVotingInfrastructure();
@@ -19,6 +19,10 @@ internal static class Bootstrapper
         services.AddSingleton<SongService>();
 
         return services.BuildServiceProvider(
-            new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
+            new ServiceProviderOptions 
+            { 
+                ValidateOnBuild = true, 
+                ValidateScopes = true 
+            });
     }
 }

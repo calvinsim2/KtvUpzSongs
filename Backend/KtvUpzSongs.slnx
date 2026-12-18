@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="src/KtvUpzSongs.Api/KtvUpzSongs.Api.csproj" />
   <Project Path="src/KtvUpzSongs.Core/KtvUpzSongs.Core.csproj" Id="a1feae3a-2ea2-4d79-adbd-5d4ddb9cf7d7" />
+  <Project Path="src/KtvUpzSongs.Finalizer/KtvUpzSongs.Finalizer.csproj" />
   <Project Path="src/KtvUpzSongs.Infrastructure/KtvUpzSongs.Infrastructure.csproj" Id="e93a33b8-1685-4a98-90ae-b4057987722d" />
 </Solution>

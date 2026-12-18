@@ -10,8 +10,7 @@ namespace KtvUpzSongs.Infrastructure;
 public static class DependencyInjection
 {
     // Both Lambda entry points can reuse the shared session and song-reader setup.
-    public static IServiceCollection AddDynamoDbInfrastructure(
-        this IServiceCollection services)
+    public static IServiceCollection AddDynamoDbInfrastructure(this IServiceCollection services)
     {
         services.TryAddSingleton<TimeProvider>(TimeProvider.System);
         services.TryAddSingleton(DynamoDbTables.FromEnvironment());
@@ -22,10 +21,16 @@ public static class DependencyInjection
     }
 
     // Only register the voting writer in API Lambda.
-    public static IServiceCollection AddVotingInfrastructure(
-        this IServiceCollection services)
+    public static IServiceCollection AddVotingInfrastructure(this IServiceCollection services)
     {
         services.TryAddSingleton<IVotingRepository, DynamoDbVotingRepository>();
+        return services;
+    }
+
+    public static IServiceCollection AddFinalizationInfrastructure(this IServiceCollection services)
+    {
+        services.TryAddSingleton<IFinalizationRepository, DynamoDbFinalizationRepository>();
+
         return services;
     }
 }
