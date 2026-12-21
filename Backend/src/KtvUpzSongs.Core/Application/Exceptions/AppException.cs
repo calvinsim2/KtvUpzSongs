@@ -4,7 +4,8 @@ public enum AppError
 {
     Validation,
     NotFound,
-    Conflict
+    Conflict,
+    Internal
 }
 
 public sealed class AppException(AppError error, string message)

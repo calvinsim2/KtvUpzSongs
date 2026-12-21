@@ -1,9 +1,11 @@
 using Amazon.DynamoDBv2;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
+using Amazon.Scheduler;
 using KtvUpzSongs.Core.Application.Abstractions;
 using KtvUpzSongs.Infrastructure.Configuration;
 using KtvUpzSongs.Infrastructure.DynamoDb;
+using KtvUpzSongs.Infrastructure.Scheduling;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace KtvUpzSongs.Infrastructure;
 
@@ -30,6 +32,22 @@ public static class DependencyInjection
     public static IServiceCollection AddFinalizationInfrastructure(this IServiceCollection services)
     {
         services.TryAddSingleton<IFinalizationRepository, DynamoDbFinalizationRepository>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddSchedulerInfrastructure(this IServiceCollection services)
+    {
+        services.AddSingleton<IAmazonScheduler>(_ => new AmazonSchedulerClient());
+
+        services.AddSingleton<ISessionScheduler>(sp =>
+            new EventBridgeSessionScheduler(
+                sp.GetRequiredService<IAmazonScheduler>(),
+                Environment.GetEnvironmentVariable("FINALIZER_LAMBDA_ARN")
+                    ?? throw new InvalidOperationException("Finalizer Lambda ARN is missing."),
+                Environment.GetEnvironmentVariable("SCHEDULER_ROLE_ARN")
+                    ?? throw new InvalidOperationException("Scheduler role ARN is missing.")
+            ));
 
         return services;
     }

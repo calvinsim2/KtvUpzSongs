@@ -13,7 +13,8 @@ internal static class Bootstrapper
         ServiceCollection services = new ServiceCollection();
 
         services.AddDynamoDbInfrastructure()
-                .AddVotingInfrastructure();
+                .AddVotingInfrastructure()
+                .AddSchedulerInfrastructure();
 
         services.AddSingleton<SessionService>();
         services.AddSingleton<SongService>();

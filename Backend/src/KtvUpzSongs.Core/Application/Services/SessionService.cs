@@ -6,6 +6,7 @@ using KtvUpzSongs.Core.Domain;
 namespace KtvUpzSongs.Core.Application.Services;
 
 public sealed class SessionService(ISessionRepository sessions,
+                                   ISessionScheduler sessionScheduler,
                                    TimeProvider clock)
 {
     private const int DurationSeconds = 15 * 60;
@@ -25,12 +26,30 @@ public sealed class SessionService(ISessionRepository sessions,
                                       now, 
                                       now + DurationSeconds);
 
-        await sessions.CreateAsync(session);
+        try
+        {
+            await sessions.CreateAsync(session);
 
-        // Phase 3: arrange reliable creation of the one-time schedule for ExpiresAt.
+            
+        }
+        catch(Exception ex)
+        {
+            throw new AppException(AppError.Internal, $"Failed to create session - {ex.Message}");
+        }
 
-        return new CreateSessionResponse(session.SessionId, session.SessionName, session.Status,
-                                         session.CreatedAt, session.ExpiresAt);
+        try
+        {
+            await sessionScheduler.ScheduleFinalizationAsync(session.SessionId,
+                                                             session.ExpiresAt);
+
+            return new CreateSessionResponse(session.SessionId, session.SessionName, session.Status,
+                                             session.CreatedAt, session.ExpiresAt);
+        }
+        catch (Exception ex)
+        {
+            throw new AppException(AppError.Internal, $"Failed to create session SCHEDULER - {ex.Message}");
+        }
+
     }
 
     public async Task<SessionResponse> GetAsync(string sessionId)
