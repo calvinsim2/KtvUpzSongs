@@ -17,7 +17,11 @@ import {
 
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
+import {
+    finalize,
+    filter,
+    timer
+} from 'rxjs';
 
 import { SongApi } from '../../../core/services/song-api';
 import { Song } from '../../../core/models/song';
@@ -68,6 +72,7 @@ export class SongBoard implements OnInit {
 
     ngOnInit(): void {
         this.loadSongs();
+        this.startSongPolling();
     }
 
     loadSongs(): void {
@@ -204,6 +209,16 @@ export class SongBoard implements OnInit {
 
             this.handleError(err, 'Unable to vote for song.');
         }
-    });
-}
+      });
+    }
+
+    private startSongPolling(): void {
+
+        timer(10000, 10000).pipe(filter(() => !this.busy()),
+                               takeUntilDestroyed(this.destroyRef))
+        .subscribe(() => {
+          this.loadSongs();
+
+        });
+    }
 }

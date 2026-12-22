@@ -1,0 +1,31 @@
+@if (loading()) {
+    <h2>Voting has ended!</h2>
+    <p>Waiting for final results...</p>
+}
+
+@if (error()) {
+    <p role="alert">{{ error() }}</p>
+}
+
+@if (results(); as finalResults) {
+
+    <h2>Top 3 Songs</h2>
+
+    @for (song of finalResults.topSongs;
+          track song.songId;
+          let rank = $index) {
+
+        <div>
+            <h3>
+                #{{ rank + 1 }} — {{ song.songTitle }}
+            </h3>
+            <p>{{ song.singerName }}</p>
+            <p>Votes: {{ song.voteCount }}</p>
+        </div>
+
+    } @empty {
+
+        <p>No songs were suggested in this session.</p>
+
+    }
+}

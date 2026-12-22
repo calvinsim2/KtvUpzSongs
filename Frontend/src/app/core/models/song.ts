@@ -18,3 +18,9 @@ export interface VoteRequest {
 export interface MessageResponse {
     message: string;
 }
+
+export interface ResultsResponse {
+    sessionId: string;
+    topSongs: Song[];
+    isFinal: boolean;
+}

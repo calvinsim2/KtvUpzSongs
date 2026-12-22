@@ -12,17 +12,25 @@
     <p role="status">{{ warning() }}</p>
 }
 
+@if (pollError()) {
+    <p role="status">{{ pollError() }}</p>
+}
+
 @if (session(); as currentSession) {
 
     <h1>{{ currentSession.sessionName }}</h1>
-
     <p>Session ID: {{ currentSession.sessionId }}</p>
-
     <p>Status: {{ currentSession.status }}</p>
 
-    @if (!currentSession.isOpen) {
+    @if (canVote()) {
 
-        <p>This session is no longer accepting participants.</p>
+        <h2>Time remaining: {{ countdown() }}</h2>
+
+    }
+
+    @if (!canVote()) {
+
+        <app-session-results [sessionId]="currentSession.sessionId"/>
 
     } @else if (participant(); as currentParticipant) {
 
@@ -33,22 +41,16 @@
             {{ currentParticipant.participantId }}
         </p>
 
-        <p>You are ready to suggest and vote for songs.</p>
-
-        <app-song-board
-        [sessionId]="currentSession.sessionId"
-        [participantId]="currentParticipant.participantId"
-        [expiresAt]="currentSession.expiresAt"
-        (sessionEnded)="onSessionEnded()"
-        />
+        <app-song-board [sessionId]="currentSession.sessionId"
+                        [participantId]="currentParticipant.participantId"
+                        [expiresAt]="currentSession.expiresAt"
+                        (sessionEnded)="onSessionEnded()"/>
 
     } @else {
 
-        <button
-            type="button"
-            (click)="joinSession()"
-            [disabled]="joining()"
-        >
+        <button type="button"
+                (click)="joinSession()"
+                [disabled]="joining()">
             {{ joining() ? 'Joining...' : 'Join Session' }}
         </button>
 

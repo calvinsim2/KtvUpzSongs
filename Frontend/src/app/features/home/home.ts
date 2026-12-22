@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { SessionApi } from '../../core/services/session-api';
-import { CreateSessionResponse, SessionResponse } from '../../core/models/session';
+import { CreateSessionResponse } from '../../core/models/session';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],

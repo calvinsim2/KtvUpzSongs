@@ -8,7 +8,8 @@ import {
     Song,
     AddSongRequest,
     VoteRequest,
-    MessageResponse
+    MessageResponse,
+    ResultsResponse
 } from '../models/song';
 
 @Injectable({
@@ -28,8 +29,7 @@ export class SongApi {
     addSong(sessionId: string, request: AddSongRequest): Observable<Song> {
         return this.http.post<Song>(
             `${this.baseUrl}/sessions/${sessionId}/songs`,
-            request
-        );
+            request);
     }
 
     vote(sessionId: string,
@@ -37,7 +37,12 @@ export class SongApi {
          request: VoteRequest): Observable<MessageResponse> {
         return this.http.post<MessageResponse>(
             `${this.baseUrl}/sessions/${sessionId}/songs/${songId}/vote`,
-            request
-        );
+            request);
     }
+
+    getResults(sessionId: string): Observable<ResultsResponse> {
+        return this.http.get<ResultsResponse>(
+            `${this.baseUrl}/sessions/${sessionId}/results`);
+    }
+
 }
