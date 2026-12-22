@@ -1,0 +1,57 @@
+:host {
+    display: block;
+}
+
+.waiting-panel {
+    text-align: center;
+}
+
+.results-header {
+    text-align: center;
+    margin: 32px 0;
+}
+
+.results-header h2 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.result-card {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.rank {
+    font-size: 3rem;
+}
+
+.first-place {
+    border-color: #fcd34d;
+    background: linear-gradient(
+        145deg,
+        #3a3024,
+        var(--surface)
+    );
+}
+
+.result-votes {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+
+    .results-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}

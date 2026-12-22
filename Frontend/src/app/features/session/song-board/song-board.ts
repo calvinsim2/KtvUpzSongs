@@ -62,11 +62,15 @@ export class SongBoard implements OnInit {
     readonly songForm = this.formBuilder.nonNullable.group({
         songTitle: [
             '',
-            [Validators.required, Validators.maxLength(200)]
+            [Validators.required, 
+             Validators.pattern(/\S/),
+             Validators.maxLength(200)]
         ],
         singerName: [
             '',
-            [Validators.required, Validators.maxLength(100)]
+            [Validators.required,
+             Validators.pattern(/\S/),
+             Validators.maxLength(100)]
         ]
     });
 

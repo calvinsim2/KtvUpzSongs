@@ -1,83 +1,158 @@
-<h2>Suggest a Song</h2>
+<div class="board-layout">
 
-<form [formGroup]="songForm" (ngSubmit)="addSong()">
+    <section class="panel suggestion-panel">
 
-    <label for="songTitle">Song title</label>
+        <h2>Suggest a Song</h2>
 
-    <input
-        id="songTitle"
-        formControlName="songTitle"
-        placeholder="Enter song title"
-    />
+        <form [formGroup]="songForm" (ngSubmit)="addSong()">
 
-    <label for="singerName">Singer name</label>
+            <div class="field">
 
-    <input
-        id="singerName"
-        formControlName="singerName"
-        placeholder="Enter singer name"
-    />
+                <label for="songTitle">Song title</label>
 
-    <button
-        type="submit"
-        [disabled]="songForm.invalid || busy()"
-    >
-        {{ adding() ? 'Adding...' : 'Suggest Song' }}
-    </button>
+                <input id="songTitle"
+                       formControlName="songTitle"
+                       placeholder="Enter song title"/>
 
-</form>
+                @if (songForm.controls.songTitle.touched) {
 
-@if (error()) {
-    <p role="alert">{{ error() }}</p>
-}
+                    @if (songForm.controls.songTitle.hasError('required') ||
+                         songForm.controls.songTitle.hasError('pattern')) {
 
-<h2>Suggested Songs ({{ songs().length }})</h2>
+                        <p class="form-error">
+                            Please enter a song title.
+                        </p>
 
-<button
-    type="button"
-    (click)="loadSongs()"
-    [disabled]="busy()"
->
-    Refresh Songs
-</button>
+                    } @else if (songForm.controls.songTitle.hasError('maxlength')) {
 
-@if (loading()) {
-    <p>Loading songs...</p>
-}
+                        <p class="form-error">
+                            Maximum 200 characters allowed.
+                        </p>
+                    }
+                }
 
-@for (song of songs(); track song.songId) {
+            </div>
 
-    <div>
-        <h3>{{ song.songTitle }}</h3>
-        <p>{{ song.singerName }}</p>
-        <p>Votes: {{ song.voteCount }}</p>
+            <div class="field">
 
-        <button
-            type="button"
-            (click)="vote(song.songId)"
-            [disabled]="busy() ||
-                votedSongIds().includes(song.songId)"
-        >
-            @if (votingSongId() === song.songId) {
+                <label for="singerName">Singer name</label>
 
-                Voting...
+                <input id="singerName"
+                       formControlName="singerName"
+                       placeholder="Enter singer name"/>
 
-            } @else if (votedSongIds().includes(song.songId)) {
+                @if (songForm.controls.singerName.touched) {
 
-                Voted
+                    @if (songForm.controls.singerName.hasError('required') ||
+                         songForm.controls.singerName.hasError('pattern')) {
 
-            } @else {
+                        <p class="form-error">
+                            Please enter a singer name.
+                        </p>
 
-                Vote
+                    } @else if (songForm.controls.singerName.hasError('maxlength')) {
 
+                        <p class="form-error">
+                            Maximum 100 characters allowed.
+                        </p>
+                    }
+                }
+
+            </div>
+
+            <button
+                type="submit"
+                [disabled]="songForm.invalid || busy()"
+            >
+                {{ adding() ? 'Adding...' : 'Suggest Song' }}
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="song-list">
+
+        <div class="song-list-header">
+
+            <h2>Suggested Songs ({{ songs().length }})</h2>
+
+            <button class="secondary-button"
+                    type="button"
+                    (click)="loadSongs()"
+                    [disabled]="busy()">
+                Refresh
+            </button>
+
+        </div>
+
+        @if (error()) {
+
+            <p class="notice notice-error" role="alert">
+                {{ error() }}
+            </p>
+        }
+
+        @if (loading()) {
+            <p class="muted">Loading songs...</p>
+        }
+
+        <div class="song-grid">
+
+            @for (song of songs(); track song.songId) {
+
+                <article class="panel song-card">
+
+                    <h3>{{ song.songTitle }}</h3>
+
+                    <p class="muted">
+                        {{ song.singerName }}
+                    </p>
+
+                    <div class="song-actions">
+
+                        <span class="vote-count">
+                            {{ song.voteCount }}
+                            {{ song.voteCount === 1 ? 'vote' : 'votes' }}
+                        </span>
+
+                        <button type="button" (click)="vote(song.songId)"
+                                [disabled]="busy() ||
+                                votedSongIds().includes(song.songId)"
+                                [class.voted-button]=
+                                "votedSongIds().includes(song.songId)">
+                            @if (votingSongId() === song.songId) {
+
+                                Voting...
+
+                            } @else if (votedSongIds().includes(song.songId)) {
+
+                                Voted
+
+                            } @else {
+
+                                Vote
+
+                            }
+                        </button>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                @if (!loading()) {
+
+                    <p class="muted">
+                        No songs have been suggested yet.
+                    </p>
+
+                }
             }
-        </button>
-    </div>
 
-} @empty {
+        </div>
 
-    @if (!loading()) {
-        <p>No songs have been suggested yet.</p>
-    }
+    </section>
 
-}
+</div>

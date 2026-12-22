@@ -1,1 +1,154 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --background: #10121e;
+    --surface: #20233a;
+    --input-background: #151725;
+    --primary: #b8a4f7;
+    --primary-hover: #d0c0ff;
+    --text: #f4f4f8;
+    --muted: #b3b6c9;
+    --border: #383b52;
+    --success: #86efac;
+    --danger: #fca5a5;
+    --warning: #fcd34d;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--primary);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-background);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+button,
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #21183a;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.button-link:hover {
+    background: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.panel {
+    min-width: 0;
+    padding: clamp(16px, 3vw, 24px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.form-error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.875rem;
+}
+
+input.ng-invalid.ng-touched {
+    border-color: var(--danger);
+}
+
+.notice {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.notice-error {
+    color: var(--danger);
+}
+
+.notice-warning {
+    color: var(--warning);
+}
+
+.notice-success {
+    color: var(--success);
+}
+
+.id-text {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: var(--input-background);
+}

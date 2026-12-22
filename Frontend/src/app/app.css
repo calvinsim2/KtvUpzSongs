@@ -1,0 +1,11 @@
+:host {
+    display: block;
+    min-height: 100dvh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 32px);
+}

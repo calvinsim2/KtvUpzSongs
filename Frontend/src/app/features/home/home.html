@@ -1,42 +1,67 @@
-<h1>KtvUpzSongs</h1>
+<div class="home-container">
+    <header class="home-header">
+        <h1>KtvUpzSongs</h1>
 
-<form [formGroup]="sessionForm" (ngSubmit)="createSession()">
+        <p class="muted">
+            Suggest songs, vote with friends and discover
+            your group's top three karaoke picks.
+        </p>
+    </header>
 
-    <label for="sessionName">Session name</label>
+    <section class="panel">
+        <form [formGroup]="sessionForm" (ngSubmit)="createSession()">
 
-    <input
-        id="sessionName"
-        formControlName="sessionName"
-        placeholder="Insert Session Name here!"
-    />
+        <label for="sessionName">Session name</label>
 
-    @if (sessionForm.controls.sessionName.touched &&
-         sessionForm.controls.sessionName.invalid) {
+        <input
+            id="sessionName"
+            formControlName="sessionName"
+            placeholder="Insert Session Name here!"
+        />
 
-        <p>Please enter a valid session name.</p>
+        @if (sessionForm.controls.sessionName.touched &&
+             sessionForm.controls.sessionName.invalid) {
+
+            <p class="form-error">Please enter a valid session name.</p>
+        } @else if (sessionForm.controls.sessionName.hasError('maxlength')) {
+
+            <p class="form-error">
+                Session name cannot exceed 100 characters.
+            </p>
+        }
+
+        <button type="submit" [disabled]="loading() || sessionForm.invalid">
+            {{ loading() ? 'Creating...' : 'Create Session' }}
+        </button>
+
+        </form>
+
+        @if (error()) {
+            <p class="notice notice-error" role="alert">{{ error() }}</p>
+        }
+
+        
+    </section>
+
+    @if (createdSession(); as session) {
+
+            <section class="panel creation-result">
+
+            <h2 class="notice-success">
+                Session created successfully!
+            </h2>
+
+            <p class="id-text">
+                Session ID: {{ session.sessionId }}
+            </p>
+
+            <p>Status: {{ session.status }}</p>
+
+            <a class="button-link" [routerLink]="['/sessions', session.sessionId]">
+                Open Session
+            </a>
+
+        </section>
     }
-
-    <button
-        type="submit"
-        [disabled]="loading() || sessionForm.invalid"
-    >
-        {{ loading() ? 'Creating...' : 'Create Session' }}
-    </button>
-
-</form>
-
-@if (error()) {
-    <p>{{ error() }}</p>
-}
-
-@if (createdSession(); as session) {
-
-    <h2>Session created successfully!</h2>
-
-    <p>Session ID: {{ session.sessionId }}</p>
-    <p>Status: {{ session.status }}</p>
-
-    <a [routerLink]="['/sessions', session.sessionId]">
-        Open session
-    </a>
-}
+    
+</div>

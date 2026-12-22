@@ -1,31 +1,72 @@
 @if (loading()) {
-    <h2>Voting has ended!</h2>
-    <p>Waiting for final results...</p>
+
+    <section class="panel waiting-panel" role="status">
+        <h2>Voting has ended!</h2>
+        <p class="muted">
+            Waiting for final results...
+        </p>
+    </section>
 }
 
 @if (error()) {
-    <p role="alert">{{ error() }}</p>
+    <p class="notice notice-error" role="alert">
+        {{ error() }}
+    </p>
 }
 
 @if (results(); as finalResults) {
 
-    <h2>Top 3 Songs</h2>
+    <section class="results-section">
 
-    @for (song of finalResults.topSongs;
-          track song.songId;
-          let rank = $index) {
+        <header class="results-header">
+            <h2>Top 3 Songs</h2>
+            <p class="muted">
+                Your group's karaoke picks!
+            </p>
+        </header>
 
-        <div>
-            <h3>
-                #{{ rank + 1 }} — {{ song.songTitle }}
-            </h3>
-            <p>{{ song.singerName }}</p>
-            <p>Votes: {{ song.voteCount }}</p>
+        <div class="results-grid">
+            @for (song of finalResults.topSongs;
+                  track song.songId;
+                  let rank = $index) {
+
+                <article class="panel result-card"
+                         [class.first-place]="rank === 0">
+
+                    <div class="rank">
+                        @switch (rank) {
+                            @case (0) { 🥇 }
+                            @case (1) { 🥈 }
+                            @case (2) { 🥉 }
+                        }
+                    </div>
+
+                    <p class="muted">
+                        Rank {{ rank + 1 }}
+                    </p>
+
+                    <h3>{{ song.songTitle }}</h3>
+
+                    <p class="muted">
+                        {{ song.singerName }}
+                    </p>
+
+                    <p class="result-votes">
+                        {{ song.voteCount }}
+                        {{ song.voteCount === 1 ? 'vote' : 'votes' }}
+                    </p>
+
+                </article>
+
+            } @empty {
+
+                <p class="muted">
+                    No songs were suggested in this session.
+                </p>
+
+            }
+
         </div>
 
-    } @empty {
-
-        <p>No songs were suggested in this session.</p>
-
-    }
+    </section>
 }

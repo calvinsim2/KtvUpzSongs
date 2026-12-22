@@ -1,32 +1,63 @@
-<a routerLink="/">Back to Home</a>
+<a class="back-link" routerLink="/">
+    ← Back to Home
+</a>
 
 @if (loading()) {
-    <p>Loading session...</p>
+    <p role="status">Loading session...</p>
 }
 
 @if (error()) {
-    <p role="alert">{{ error() }}</p>
+    <p class="notice notice-error" role="alert">
+        {{ error() }}
+    </p>
 }
 
 @if (warning()) {
-    <p role="status">{{ warning() }}</p>
+    <p class="notice notice-warning" role="status">
+        {{ warning() }}
+    </p>
 }
 
 @if (pollError()) {
-    <p role="status">{{ pollError() }}</p>
+    <p class="notice notice-warning" role="status">
+        {{ pollError() }}
+    </p>
 }
 
 @if (session(); as currentSession) {
 
-    <h1>{{ currentSession.sessionName }}</h1>
-    <p>Session ID: {{ currentSession.sessionId }}</p>
-    <p>Status: {{ currentSession.status }}</p>
+    <section class="panel session-header">
 
-    @if (canVote()) {
+        <div class="session-heading">
+            <h1>{{ currentSession.sessionName }}</h1>
+            <p class="id-text">
+            Session ID: {{ currentSession.sessionId }}
+            </p>
+        </div>
 
-        <h2>Time remaining: {{ countdown() }}</h2>
+        @if (canVote()) {
 
-    }
+            <div class="countdown">
+
+                <p class="muted">Time remaining</p>
+
+                <div class="countdown-value"
+                     [class.countdown-urgent]="remainingSeconds() <= 60">
+                    {{ countdown() }}
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+    <div class="session-status-header">
+        <span class="session-status"
+                  [class.status-open]="canVote()"
+                  [class.status-ended]="!canVote()">
+                {{ canVote() ? 'Voting Open' : 'Voting Ended' }}
+            </span>
+    </div>
 
     @if (!canVote()) {
 
@@ -34,11 +65,8 @@
 
     } @else if (participant(); as currentParticipant) {
 
-        <h2>You have joined the session!</h2>
-
-        <p>
-            Participant ID:
-            {{ currentParticipant.participantId }}
+        <p class="notice notice-success" role="status">
+            You have joined the session!
         </p>
 
         <app-song-board [sessionId]="currentSession.sessionId"
@@ -48,11 +76,20 @@
 
     } @else {
 
-        <button type="button"
-                (click)="joinSession()"
-                [disabled]="joining()">
-            {{ joining() ? 'Joining...' : 'Join Session' }}
-        </button>
+        <section class="panel join-panel">
 
+            <h2>Join the session</h2>
+
+            <p class="muted">
+                Join to suggest songs and vote.
+            </p>
+
+            <button type="button"
+                    (click)="joinSession()"
+                    [disabled]="joining()">
+                {{ joining() ? 'Joining...' : 'Join Session' }}
+            </button>
+
+        </section>
     }
 }
