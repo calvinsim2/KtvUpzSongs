@@ -1,11 +1,23 @@
+export type SessionStatus = 'OPEN' | 'FINALIZING' | 'CLOSED';
+
 export interface CreateSessionRequest {
     sessionName: string;
 }
 
-export interface SessionResponse {
+export interface CreateSessionResponse {
     sessionId: string;
     sessionName: string;
-    status: 'OPEN' | 'FINALIZING' | 'CLOSED';
+    status: SessionStatus;
     createdAt: number;
+    expiresAt: number;
+}
+
+export interface SessionResponse extends CreateSessionResponse {
+    isOpen: boolean;
+}
+
+export interface JoinSessionResponse {
+    sessionId: string;
+    participantId: string;
     expiresAt: number;
 }

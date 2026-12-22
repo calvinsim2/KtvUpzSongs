@@ -1,1 +1,49 @@
-<p>session works!</p>
+<a routerLink="/">Back to Home</a>
+
+@if (loading()) {
+    <p>Loading session...</p>
+}
+
+@if (error()) {
+    <p role="alert">{{ error() }}</p>
+}
+
+@if (warning()) {
+    <p role="status">{{ warning() }}</p>
+}
+
+@if (session(); as currentSession) {
+
+    <h1>{{ currentSession.sessionName }}</h1>
+
+    <p>Session ID: {{ currentSession.sessionId }}</p>
+
+    <p>Status: {{ currentSession.status }}</p>
+
+    @if (!currentSession.isOpen) {
+
+        <p>This session is no longer accepting participants.</p>
+
+    } @else if (participant(); as currentParticipant) {
+
+        <h2>You have joined the session!</h2>
+
+        <p>
+            Participant ID:
+            {{ currentParticipant.participantId }}
+        </p>
+
+        <p>You are ready to suggest and vote for songs.</p>
+
+    } @else {
+
+        <button
+            type="button"
+            (click)="joinSession()"
+            [disabled]="joining()"
+        >
+            {{ joining() ? 'Joining...' : 'Join Session' }}
+        </button>
+
+    }
+}

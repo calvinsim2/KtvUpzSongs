@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { SessionApi } from '../../core/services/session-api';
-import { SessionResponse } from '../../core/models/session';
+import { CreateSessionResponse, SessionResponse } from '../../core/models/session';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -21,14 +21,15 @@ export class Home {
         sessionName: ['', 
           [
             Validators.required,
-            Validators.pattern(/\S/)
+            Validators.pattern(/\S/),
+            Validators.maxLength(100)
         ]
       ]
     });
 
   loading = signal(false);
   error = signal<string | null>(null);
-  createdSession = signal<SessionResponse | null>(null);
+  createdSession = signal<CreateSessionResponse | null>(null);
 
   createSession(): void {
      
