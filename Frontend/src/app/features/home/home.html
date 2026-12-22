@@ -1,0 +1,42 @@
+<h1>KtvUpzSongs</h1>
+
+<form [formGroup]="sessionForm" (ngSubmit)="createSession()">
+
+    <label for="sessionName">Session name</label>
+
+    <input
+        id="sessionName"
+        formControlName="sessionName"
+        placeholder="Insert Session Name here!"
+    />
+
+    @if (sessionForm.controls.sessionName.touched &&
+         sessionForm.controls.sessionName.invalid) {
+
+        <p>Please enter a valid session name.</p>
+    }
+
+    <button
+        type="submit"
+        [disabled]="loading() || sessionForm.invalid"
+    >
+        {{ loading() ? 'Creating...' : 'Create Session' }}
+    </button>
+
+</form>
+
+@if (error()) {
+    <p>{{ error() }}</p>
+}
+
+@if (createdSession(); as session) {
+
+    <h2>Session created successfully!</h2>
+
+    <p>Session ID: {{ session.sessionId }}</p>
+    <p>Status: {{ session.status }}</p>
+
+    <a [routerLink]="['/sessions', session.sessionId]">
+        Open session
+    </a>
+}
