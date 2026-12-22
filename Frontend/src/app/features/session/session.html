@@ -35,6 +35,13 @@
 
         <p>You are ready to suggest and vote for songs.</p>
 
+        <app-song-board
+        [sessionId]="currentSession.sessionId"
+        [participantId]="currentParticipant.participantId"
+        [expiresAt]="currentSession.expiresAt"
+        (sessionEnded)="onSessionEnded()"
+        />
+
     } @else {
 
         <button

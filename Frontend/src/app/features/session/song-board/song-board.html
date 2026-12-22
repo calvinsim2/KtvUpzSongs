@@ -1,0 +1,83 @@
+<h2>Suggest a Song</h2>
+
+<form [formGroup]="songForm" (ngSubmit)="addSong()">
+
+    <label for="songTitle">Song title</label>
+
+    <input
+        id="songTitle"
+        formControlName="songTitle"
+        placeholder="Enter song title"
+    />
+
+    <label for="singerName">Singer name</label>
+
+    <input
+        id="singerName"
+        formControlName="singerName"
+        placeholder="Enter singer name"
+    />
+
+    <button
+        type="submit"
+        [disabled]="songForm.invalid || busy()"
+    >
+        {{ adding() ? 'Adding...' : 'Suggest Song' }}
+    </button>
+
+</form>
+
+@if (error()) {
+    <p role="alert">{{ error() }}</p>
+}
+
+<h2>Suggested Songs ({{ songs().length }})</h2>
+
+<button
+    type="button"
+    (click)="loadSongs()"
+    [disabled]="busy()"
+>
+    Refresh Songs
+</button>
+
+@if (loading()) {
+    <p>Loading songs...</p>
+}
+
+@for (song of songs(); track song.songId) {
+
+    <div>
+        <h3>{{ song.songTitle }}</h3>
+        <p>{{ song.singerName }}</p>
+        <p>Votes: {{ song.voteCount }}</p>
+
+        <button
+            type="button"
+            (click)="vote(song.songId)"
+            [disabled]="busy() ||
+                votedSongIds().includes(song.songId)"
+        >
+            @if (votingSongId() === song.songId) {
+
+                Voting...
+
+            } @else if (votedSongIds().includes(song.songId)) {
+
+                Voted
+
+            } @else {
+
+                Vote
+
+            }
+        </button>
+    </div>
+
+} @empty {
+
+    @if (!loading()) {
+        <p>No songs have been suggested yet.</p>
+    }
+
+}

@@ -22,6 +22,7 @@ import {
 
 import { SessionApi } from '../../core/services/session-api';
 import { ParticipantStore } from '../../core/services/participant-store';
+import { SongBoard } from './song-board/song-board';
 
 import {
     SessionResponse,
@@ -29,7 +30,7 @@ import {
 } from '../../core/models/session';
 
 @Component({
-    imports: [RouterLink],
+    imports: [RouterLink, SongBoard],
     selector: 'app-session',
     styleUrl: './session.css',
     templateUrl: './session.html',
@@ -164,4 +165,16 @@ export class Session implements OnInit {
             }
         });
     }
+
+  onSessionEnded(): void {
+
+    this.session.update(session =>
+        session
+            ? { ...session, isOpen: false }
+            : null
+    );
+
+    this.error.set('Session has ended.');
+  }  
+  
 }
